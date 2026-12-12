@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** CaseHub-OpenClaw bridge, worker provisioning
+**This repo:** CaseHub-to-OpenClaw bridge — webhook and direct-call agent invocation, MCP tools, oversight gates, 1:N agent registry
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -91,6 +91,12 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Plugin SDK (TypeScript) | `docs/guides/consumer-guide.md` | §Plugin SDK |
 | MCP tools & resources | `docs/guides/consumer-guide.md` | §MCP Tools and Resources |
 | Agent configuration | `docs/guides/consumer-guide.md` | §Agent Configuration |
+| Agent registry (1:N support) | `docs/guides/consumer-guide.md` | §Agent Registry (1:N Support) |
+| Oversight gate lifecycle | `docs/guides/consumer-guide.md` | §Oversight Gate Lifecycle |
+| Demo scenarios | `docs/guides/consumer-guide.md` | §Demo Scenarios |
+| Python client library | `docs/guides/consumer-guide.md` | §Python Client Library |
+| Scenario infrastructure | `docs/guides/contributor-guide.md` | §Scenario Infrastructure |
+| Security architecture | `docs/guides/contributor-guide.md` | §Security Architecture |
 
 ---
 
@@ -100,8 +106,6 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 mvn install -DskipTests -q              # install all modules
 mvn verify                               # full test suite
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
@@ -117,7 +121,6 @@ OpenClaw bridges CaseHub to external skill ecosystems. Two modes: webhook delive
 (HTTP POST to `/hooks/agent`) and direct-call (in-process via `DirectCallBridge`).
 Apps use `casehub-openclaw-casehub` for CaseHub SPI implementations.
 
----
 
 ---
 

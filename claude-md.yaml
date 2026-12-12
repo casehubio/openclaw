@@ -1,4 +1,5 @@
 name: casehub-openclaw
+description: "CaseHub-to-OpenClaw bridge — webhook and direct-call agent invocation, MCP tools, oversight gates, 1:N agent registry"
 stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
 github: casehubio/openclaw
 work_tracking: true
@@ -51,12 +52,29 @@ documentation_index:
 - topic: Agent configuration
   document: docs/guides/consumer-guide.md
   section: §Agent Configuration
+- topic: Agent registry (1:N support)
+  document: docs/guides/consumer-guide.md
+  section: §Agent Registry (1:N Support)
+- topic: Oversight gate lifecycle
+  document: docs/guides/consumer-guide.md
+  section: §Oversight Gate Lifecycle
+- topic: Demo scenarios
+  document: docs/guides/consumer-guide.md
+  section: §Demo Scenarios
+- topic: Python client library
+  document: docs/guides/consumer-guide.md
+  section: §Python Client Library
+- topic: Scenario infrastructure
+  document: docs/guides/contributor-guide.md
+  section: §Scenario Infrastructure
+- topic: Security architecture
+  document: docs/guides/contributor-guide.md
+  section: §Security Architecture
 build:
   commands:
   - 'mvn install -DskipTests -q              # install all modules'
   - 'mvn verify                               # full test suite'
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
   - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
 repo_sections:
@@ -67,8 +85,7 @@ repo_sections:
 
     Apps use `casehub-openclaw-casehub` for CaseHub SPI implementations.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**11 heartbeat-mode beans must be excluded in direct-call mode.** `casehub-openclaw-casehub` includes beans for both modes.
   Apps using direct-call must exclude heartbeat beans via `quarkus.arc.exclude-types`.'
