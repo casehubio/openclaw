@@ -1,0 +1,78 @@
+name: casehub-openclaw
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/openclaw
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design journal
+  destination: workspace
+  notes: JOURNAL.md stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Architecture & hook client
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: DirectCallBridge
+  document: docs/guides/contributor-guide.md
+  section: §DirectCallBridge
+- topic: OversightGateService
+  document: docs/guides/contributor-guide.md
+  section: §OversightGateService
+- topic: CaseHub SPI summary
+  document: docs/guides/contributor-guide.md
+  section: §CaseHub SPI Summary
+- topic: Module structure
+  document: docs/guides/consumer-guide.md
+  section: §Module Structure
+- topic: Two invocation modes
+  document: docs/guides/consumer-guide.md
+  section: §Two Invocation Modes
+- topic: Plugin SDK (TypeScript)
+  document: docs/guides/consumer-guide.md
+  section: §Plugin SDK
+- topic: MCP tools & resources
+  document: docs/guides/consumer-guide.md
+  section: §MCP Tools and Resources
+- topic: Agent configuration
+  document: docs/guides/consumer-guide.md
+  section: §Agent Configuration
+build:
+  commands:
+  - 'mvn install -DskipTests -q              # install all modules'
+  - 'mvn verify                               # full test suite'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: CaseHub ↔ OpenClaw Bridge
+  content: 'OpenClaw bridges CaseHub to external skill ecosystems. Two modes: webhook delivery
+
+    (HTTP POST to `/hooks/agent`) and direct-call (in-process via `DirectCallBridge`).
+
+    Apps use `casehub-openclaw-casehub` for CaseHub SPI implementations.
+
+
+    ---'
+critical_gotchas:
+- '**11 heartbeat-mode beans must be excluded in direct-call mode.** `casehub-openclaw-casehub` includes beans for both modes.
+  Apps using direct-call must exclude heartbeat beans via `quarkus.arc.exclude-types`.'
+- '**`OpenClawAgentProvider` caches ChatModel per agent.** Created once during `configureCase()`. Config changes require JVM
+  restart.'
+repo_key: openclaw
+project_type: java
